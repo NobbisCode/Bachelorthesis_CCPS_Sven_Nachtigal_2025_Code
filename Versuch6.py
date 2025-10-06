@@ -450,7 +450,9 @@ if __name__ == "__main__":
 
         # Erstelle Instanz des Simulators
         # Lade eine Kopie der Trainingssequenzen, um den Simulator aufzuwärmen
-        train_sequences_for_sim = torch.load("Messdaten/inputs.npy")[:, :, :4]
+        inputs_array = np.load("Messdaten/inputs.npy")
+        inputs_seq_tensor = torch.tensor(inputs_array, dtype=torch.float32)
+        train_sequences_for_sim = inputs_seq_tensor[:, :, :4]
 
         simulator = RNNSimulator(
             nn_sled, nn_pend, SEQUENCE_LENGTH,
